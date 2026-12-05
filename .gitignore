@@ -19,3 +19,4 @@ logs/intra-access.log
 logs/access.log.14
 logs/access.log.14.gz
 logs/zz.dat
+logs/scheduler.txt

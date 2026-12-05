@@ -79,7 +79,7 @@ class ProfileController extends Controller
         $changes    =   Profiles_Saved::onlyTrashed()->where('user_id', '=',    Auth::user()->id)->where('user_informed',   '=',    0)->get();
         foreach($changes as $item) {
             $change_records[$item->id]  =   Profiles_Saved_Data::withTrashed()->where('ps_id',  '=',    $item->id)->get();
-            $moderators[$item->id]      =   User::find($item->commiter_id);
+            $moderators[$item->id]      =   User::withTrashed()::find($item->commiter_id);
             $item->user_informed    =   1;
             $item->save();
         }

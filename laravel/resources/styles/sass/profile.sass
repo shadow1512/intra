@@ -133,6 +133,152 @@
     span
       color: #e2b339
       background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAeFBMVEUAAADYsCfYsDvgrTPguDPisDHisDvktTbktTzhrzfhtDfhtDzfszjhsjnhtTnhszjhszzisjnitDnhsTfhsTnjtDnisTritDrhszjjszjhsTjjszrisjjisjrksjjhsjnjsjnjsjrisjnisznisjnisjrjszniszn2tES+AAAAKHRSTlMADQ0ZGRoaJiYzMzNATExNTVlZZmZmc3N/f4CAjIyMmZmZprKzs7/MxiS4sAAAAJRJREFUeNpsjAMWQ1EMRPNt28hrZv8rrN3ewyH9Ra/Int6NALugqZq7HDbB0i7AejdqLE5axn6Prb7sc8W2AsDOjO5sOALnos+Ojfq6kAA3oh07kav4aWxsEmVK7Lvh7TudCeHPjw/kZyMBuz2AxVHsaRejVBxbnhEo7HSjBHAQcNnejazwhEeJTkP2niALAysLmAUAQi0SOJjLHrEAAAAASUVORK5CYII=)
+
+.profile_info_position_calendar
+  width: 310px
+  padding: 16px
+  background: #FFFFFF
+  border: 1px solid #E5E7EB
+  border-radius: 6px
+  box-sizing: border-box
+  font-family: inherit
+  user-select: none
+
+  &.__weekTime
+    .calendar-day
+      height: 72px
+
+  &.__monthTime
+    .calendar-day
+      height: 32px
+
+      &_icon
+        display: none
+
+    .calendar-week-row:hover
+      .calendar-day
+        height: 58px
+
+        &_icon
+          display: flex
+
+.calendar-header
+  display: flex
+  align-items: center
+  justify-content: space-between
+  margin-bottom: 14px
+
+.calendar-nav-btn
+  display: flex
+  align-items: center
+  justify-content: center
+  width: 28px
+  height: 28px
+  padding: 0
+  background: transparent
+  border: none
+  border-radius: 4px
+  cursor: pointer
+  transition: background 0.15s ease
+
+  &:hover
+    background: #F3F4F6
+
+.calendar-title
+  text-align: center
+
+  &_main
+    font-size: 14px
+    font-weight: 600
+    color: #1F2937
+    line-height: 1.2
+
+  &_period
+    font-size: 13px
+    color: #4B5563
+    margin-top: 2px
+
+.calendar-weekdays
+  display: flex
+  gap: 4px
+  margin-bottom: 8px
+
+  span
+    width: 36px
+    text-align: center
+    font-size: 12px
+    color: #9CA3AF
+
+.calendar-week-row
+  display: flex
+  gap: 4px
+  margin-bottom: 4px
+
+  &:last-child
+    margin-bottom: 0
+
+.calendar-day
+  display: flex
+  flex-direction: column
+  align-items: center
+  justify-content: center
+  width: 36px
+  border-radius: 6px
+  box-sizing: border-box
+  transition: height 0.2s ease, background-color 0.15s ease
+
+  &.__empty
+    background: transparent !important
+    pointer-events: none
+
+  &.is-today
+    box-shadow: inset 0 0 0 1.5px #56ABE6
+
+  &_weekday
+    font-size: 12px
+    color: #9CA3AF
+    margin-bottom: 2px
+
+  &_icon
+    display: flex
+    align-items: center
+    justify-content: center
+    width: 24px
+    height: 24px
+    margin-bottom: 2px
+
+    svg
+      width: 100%
+      height: 100%
+      display: block
+
+  &_num
+    font-size: 13px
+    color: #1F2937
+    line-height: 1
+
+  &.__in
+    background-color: #EBF5FF
+
+  &.__out,
+  &.__weekend
+    background-color: #EDEDED
+
+  &.__homework
+    background-color: #E6F7ED
+
+  &.__hospital
+    background-color: #FDECEC
+
+  &.__business-trip
+    background-color: #F3EEFD
+
+  &.__social-day
+    background-color: #FDF2EB
+
+  &.__vacation
+    background-color: #FDF8EC
+
 .profile_info_position, .profile_info_room, .profile_info_mail, .profile_info_birth, .profile_info_address, .profile_info_phone, .profile_info_responsibility
   margin: 5px 0 0
 .profile_info_position

@@ -105,7 +105,7 @@
                 <div class="profile_info_position_calendar {{ $isPd ? '__monthTime' : '__weekTime' }}"
                      data-calendar-type="{{ $isPd ? 'month' : 'week' }}"
                      data-user-id="{{ $user->id ?? '' }}"
-                     data-endpoint="/api/schedule"
+                     data-endpoint=""
                      data-schedule='@json($schedule ?? new stdClass())'>
 
                     <div class="calendar-header">

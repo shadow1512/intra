@@ -89,6 +89,15 @@ $(document).ready(function() {
     }
 });
 
+/* ============================================================
+   График работы: недельный и месячный календарь
+   Тип календаря берётся из data-calendar-type ('week' | 'month')
+   Иконки — из инлайнового SVG-спрайта (#cal-...)
+   ============================================================ */
+
+/* РЕЖИМ ДЕМО: статусы генерируются на лету для любого месяца.
+   Когда бэкенд отдаст реальный график — поставь false. */
+const MOCK_MODE = true;
 
 const STATUS_META = {
     'in':             { label: 'В офисе' },
@@ -103,6 +112,19 @@ const STATUS_META = {
 
 const WEEKDAY_NAMES = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
 
+/* Демо-правила: выходные — выходной, 5-е — соцдень, 10-е — командировка,
+   15-е — отпуск, 20-е — больничный, 25-е — удалёнка, остальные будни — офис */
+function mockStatus(date) {
+    const d = date.getDate();
+    if (date.getDay() === 0 || date.getDay() === 6) return 'weekend';
+    if (d === 5) return 'social-day';
+    if (d === 10) return 'business-trip';
+    if (d === 15) return 'vacation';
+    if (d === 20) return 'hospital';
+    if (d === 25) return 'homework';
+    return 'in';
+}
+
 class WorkCalendar {
     constructor(root) {
         this.root = root;
@@ -112,10 +134,10 @@ class WorkCalendar {
         this.body = root.querySelector('.calendar-body');
         this.titlePeriod = root.querySelector('.calendar-title_period');
         this.schedule = this.parseSchedule(root.dataset.schedule);
-        this.anchor = new Date();
+        this.anchor = new Date(); // текущий месяц — стартовое состояние
 
         this.bindNav();
-        this.load().then(() => this.render());
+        this.render();
     }
 
     parseSchedule(raw) {
@@ -136,32 +158,7 @@ class WorkCalendar {
         } else {
             this.anchor.setMonth(this.anchor.getMonth() + dir);
         }
-        this.load().then(() => this.render());
-    }
-
-    async load() {
-        if (!this.endpoint || !this.userId) return;
-        const { from, to } = this.range();
-        try {
-            const res = await fetch(
-                `${this.endpoint}?user_id=${this.userId}&from=${from}&to=${to}`
-            );
-            if (res.ok) Object.assign(this.schedule, await res.json());
-        } catch (e) {
-            console.warn('Не удалось загрузить график', e);
-        }
-    }
-
-    range() {
-        if (this.type === 'week') {
-            const from = new Date(this.anchor);
-            from.setDate(from.getDate() - ((from.getDay() + 6) % 7)); // Пн
-            const to = new Date(from);
-            to.setDate(from.getDate() + 6);
-            return { from: fmt(from), to: fmt(to) };
-        }
-        const y = this.anchor.getFullYear(), m = this.anchor.getMonth();
-        return { from: fmt(new Date(y, m, 1)), to: fmt(new Date(y, m + 1, 0)) };
+        this.render();
     }
 
     isWeekend(d) {
@@ -169,8 +166,10 @@ class WorkCalendar {
     }
 
     iconFor(date) {
-        const status = this.schedule[fmt(date)];
+        const iso = fmt(date);
+        const status = this.schedule[iso];
         if (status && STATUS_META[status]) return status;
+        if (MOCK_MODE) return mockStatus(date);
         return this.isWeekend(date) ? 'weekend' : null;
     }
 
@@ -196,23 +195,26 @@ class WorkCalendar {
     renderWeek() {
         const start = new Date(this.anchor);
         start.setDate(start.getDate() - ((start.getDay() + 6) % 7)); // Пн
-        this.body.appendChild(this.weekRow(
-            Array.from({ length: 7 }, (_, i) => {
-                const d = new Date(start);
-                d.setDate(start.getDate() + i);
-                return { date: d, weekday: WEEKDAY_NAMES[i] };
-            })
-        ));
+        const cells = [];
+        for (let i = 0; i < 7; i++) {
+            const d = new Date(start);
+            d.setDate(start.getDate() + i);
+            cells.push({ date: d, weekday: WEEKDAY_NAMES[i] });
+        }
+        this.body.appendChild(this.weekRow(cells));
     }
 
-    /* Месячный вид: строки-недели, hover раскрывает строку и показывает иконки */
+    /* Месячный вид: полная сетка месяца —
+       отступы до 1-го числа, все дни, добивка до целых недель */
     renderMonth() {
         const y = this.anchor.getFullYear(), m = this.anchor.getMonth();
-        const offset = (new Date(y, m, 1).getDay() + 6) % 7; // отступ до Пн
-        const days = new Date(y, m + 1, 0).getDate();
+        const offset = (new Date(y, m, 1).getDay() + 6) % 7; // пустые ячейки до Пн
+        const days = new Date(y, m + 1, 0).getDate();        // дней в месяце
+        const total = Math.ceil((offset + days) / 7) * 7;    // добивка до конца строки
 
         const cells = Array(offset).fill(null);
         for (let d = 1; d <= days; d++) cells.push({ date: new Date(y, m, d) });
+        while (cells.length < total) cells.push(null);
 
         for (let i = 0; i < cells.length; i += 7) {
             this.body.appendChild(this.weekRow(cells.slice(i, i + 7)));

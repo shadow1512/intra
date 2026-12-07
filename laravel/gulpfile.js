@@ -25,4 +25,4 @@ gulp.task('concat',function () {
         .pipe(cleanCSS({compatibility: 'ie8'}))
         .pipe(gulp.dest('./public/styles/css/'));
 });
-gulp.task('default', ['sass', 'concat']);
+gulp.task('default', gulp.series('sass', 'concat'));

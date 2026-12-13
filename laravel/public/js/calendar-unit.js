@@ -58,7 +58,7 @@ class WorkCalendar {
         const { from, to } = this.range();
         try {
             const res = await fetch(
-                `${this.endpoint}?user_id=${this.userId}&from=${from}&to=${to}`
+                `${this.endpoint}?user_id=${this.userId}&from=${from}&to=${to}`,{ headers: { 'Accept': 'application/json' } }
             );
             if (res.ok) Object.assign(this.schedule, await res.json());
         } catch (e) {

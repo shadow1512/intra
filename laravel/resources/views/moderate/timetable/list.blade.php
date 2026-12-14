@@ -12,7 +12,16 @@
             @foreach($errors->all() as $e)<div>{{ $e }}</div>@endforeach
         </div>
     @endif
-
+    
+    <p>
+        <a href="{{ route('moderate.timetable.template', ['type' => 'month']) }}" class="btn btn-default">
+            Скачать шаблон (месяц)
+        </a>
+        <a href="{{ route('moderate.timetable.template', ['type' => 'week']) }}" class="btn btn-default">
+            Скачать шаблон (неделя)
+        </a>
+    </p>
+    
     <form action="{{ route('moderate.timetable.upload') }}" method="post" enctype="multipart/form-data">
         {{ csrf_field() }}
         <div class="form-group">

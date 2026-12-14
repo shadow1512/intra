@@ -38,6 +38,7 @@ class Kernel extends ConsoleKernel
         Commands\commiteridfiller::class,
         Commands\createarchiverecords::class,
         Commands\updatearchiverecords::class,
+        Commands\GenerateTimetableTemplate::class,
     ];
 
     /**

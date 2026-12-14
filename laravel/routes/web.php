@@ -168,6 +168,7 @@ Route::group(['prefix' => 'moderate',   'middleware'    =>  ['moderate']], funct
         Route::get('/', 'ModerateController@timetablelist')->name('moderate.timetable.list');
         Route::post('/upload', 'ModerateController@timetableupload')->name('moderate.timetable.upload');
         Route::post('/commit', 'ModerateController@timetablecommit')->name('moderate.timetable.commit');
+        Route::get('/template', 'ModerateController@timetabletemplate')->name('moderate.timetable.template');
     });
 
     Route::group(['prefix'  =>  'dinner', 'middleware'    =>  ['aho']],   function() {

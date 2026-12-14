@@ -85,6 +85,9 @@
                         @if (Auth::user()->role_id  ==  1   ||  Auth::user()->role_id  ==  3)
                         <li><a href="{{ route('moderate.users.start') }}">Сотрудники</a></li>
                         @endif
+                        @if (Auth::user()->role_id == 1 || Auth::user()->role_id == 3)
+                        <li><a href="{{ route('moderate.timetable.list') }}">График работы</a></li>
+                        @endif
                         @if (Auth::user()->role_id  ==  1)
                         <li><a href="{{ route('moderate.admins.list') }}">Модераторы</a></li>
                         @endif

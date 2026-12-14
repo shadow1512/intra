@@ -1763,4 +1763,21 @@ class ModerateController extends Controller
         return redirect()->route('moderate.timetable.list')
             ->with('status', 'Загружено: добавлено ' . $result['inserted'] . ', обновлено ' . $result['updated'] . ', пропущено ' . $result['skipped']);
     }
+    
+    // app/Http/Controllers/ModerateController.php — добавить
+    public function timetabletemplate(Request $request)
+    {
+        $type = $request->input('type', 'week');
+        if (!in_array($type, array('week', 'month'), true)) {
+            abort(400);
+        }
+
+        $path = storage_path('app/templates/timetable_template_' . $type . '.xlsx');
+
+        if (!file_exists($path)) {
+            \Artisan::call('timetable:template', array('--type' => $type));
+        }
+
+        return response()->download($path, 'timetable_template_' . $type . '.xlsx');
+    }
 }

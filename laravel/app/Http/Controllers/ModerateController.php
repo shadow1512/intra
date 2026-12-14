@@ -1727,9 +1727,22 @@ class ModerateController extends Controller
     }
 
     public function timetableupload(Request $request, TimetableImporter $importer) {
-        $request->validate([
+        $messages = array(
+            'timetable_file.required' => 'Файл обязателен для загрузки',
+            'timetable_file.file'     => 'Не удалось загрузить файл',
+            'timetable_file.mimes'    => 'Файл должен быть .xlsx или .xls',
+            'timetable_file.max'      => 'Размер файла не должен превышать 5 МБ',
+        );
+
+        $validator = Validator::make($request->all(), array(
             'timetable_file' => 'required|file|mimes:xlsx,xls|max:5120',
-        ]);
+        ), $messages);
+
+        if ($validator->fails()) {
+            return redirect()->route('moderate.timetable.list')
+                ->withErrors($validator)
+                ->withInput();
+        }
 
         $path = $request->file('timetable_file')->store('timetable_uploads', 'local');
         $full = storage_path('app/' . $path);

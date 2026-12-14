@@ -23,7 +23,7 @@ class GenerateTimetableTemplate extends Command
         $type  = $this->option('type');
         $start = $this->option('start') ?: date('Y-m-d');
         $dep   = $this->option('dep') ?: 'Подразделение';
-        $out   = $this->option('out') ?: storage_path('app/templates');
+        $out   = $this->option('out') ?: storage_path('app/public/templates');
 
         if (!in_array($type, array('week', 'month'), true)) {
             $this->error('Параметр --type должен быть week или month');

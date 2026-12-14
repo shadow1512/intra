@@ -1745,7 +1745,7 @@ class ModerateController extends Controller
         }
 
         $path = $request->file('timetable_file')->store('timetable_uploads', 'local');
-        $full = storage_path('app/' . $path);
+        $full = storage_path('app/public/' . $path);
 
         $preview = $importer->preview($full);
 

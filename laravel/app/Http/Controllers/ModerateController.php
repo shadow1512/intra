@@ -1747,7 +1747,6 @@ class ModerateController extends Controller
         $path = $request->file('timetable_file')->store('timetable_uploads', 'public');
         $full = storage_path('app/public/' . $path);
         $preview = $importer->preview($full);
-        dd($preview);
         // Сохраняем путь в сессии, чтобы commit() мог перечитать файл
         session(['timetable_upload_path' => $full]);
 

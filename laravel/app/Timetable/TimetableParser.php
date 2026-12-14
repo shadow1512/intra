@@ -37,13 +37,7 @@ class TimetableParser
 
         // --- 2. Даты из строки 2, начиная с B ---
         $dateColumns = $this->parseDateColumns($sheet, $meta);
-dd(array(
-    'B2_value'      => $sheet->getCell('B2')->getValue(),
-    'B2_type'       => $sheet->getCell('B2')->getDataType(),
-    'B2_formatted'  => $sheet->getCell('B2')->getFormattedValue(),
-    'C2_value'      => $sheet->getCell('C2')->getValue(),
-    'C2_formatted'  => $sheet->getCell('C2')->getFormattedValue(),
-));
+
         // --- 3. Данные, начиная с строки 3 ---
         $highestRow = $sheet->getHighestRow();
         for ($r = 3; $r <= $highestRow; $r++) {
@@ -135,6 +129,15 @@ dd(array(
     {
         $result = array();
         $highestCol = $sheet->getHighestColumn();
+        
+        $b2 = $sheet->getCell('B2')->getValue();
+    dd(array(
+        'highestCol' => $highestCol,
+        'B2'         => $b2,
+        'preg_match' => preg_match('/^(\d{1,2})\.(\d{1,2})(?:\.(\d{4}))?$/', trim((string) $b2), $m),
+        'm'          => $m,
+    ));
+    
         $year = $meta['period_start']
             ? (int) Carbon::createFromFormat('Y-m-d', $meta['period_start'])->format('Y')
             : (int) date('Y');

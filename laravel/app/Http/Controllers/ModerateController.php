@@ -1772,7 +1772,7 @@ class ModerateController extends Controller
             abort(400);
         }
 
-        $path = storage_path('app/templates/timetable_template_' . $type . '.xlsx');
+        $path = storage_path('app/public/templates/timetable_template_' . $type . '.xlsx');
 
         if (!file_exists($path)) {
             \Artisan::call('timetable:template', array('--type' => $type));

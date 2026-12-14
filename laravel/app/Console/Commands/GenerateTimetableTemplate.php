@@ -14,7 +14,7 @@ class GenerateTimetableTemplate extends Command
                             {--type=week : week|month}
                             {--start= : Дата начала периода (YYYY-MM-DD)}
                             {--dep= : Название подразделения}
-                            {--out= : Путь для сохранения (по умолчанию storage/app/templates/)}';
+                            {--out= : Путь для сохранения (по умолчанию storage/app/public/templates/)}';
 
     protected $description = 'Генерирует эталонный Excel-шаблон графика работы';
 

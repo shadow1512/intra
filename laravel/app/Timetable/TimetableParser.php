@@ -129,14 +129,6 @@ class TimetableParser
     {
         $result = array();
         $highestCol = $sheet->getHighestColumn();
-        
-        $b2 = $sheet->getCell('B2')->getValue();
-    dd(array(
-        'highestCol' => $highestCol,
-        'B2'         => $b2,
-        'preg_match' => preg_match('/^(\d{1,2})\.(\d{1,2})(?:\.(\d{4}))?$/', trim((string) $b2), $m),
-        'm'          => $m,
-    ));
     
         $year = $meta['period_start']
             ? (int) Carbon::createFromFormat('Y-m-d', $meta['period_start'])->format('Y')

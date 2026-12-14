@@ -39,4 +39,30 @@ class Users_Timetable extends Model
         $presence = (int) $presence;
         return isset($map[$presence]) ? $map[$presence] : null;
     }
+    
+    // code -> int (для записи из Excel)
+    public static function presenceForCode($code)
+    {
+        static $reverse = null;
+        if ($reverse === null) {
+            $reverse = array(
+                'in'            => self::PRESENCE_IN,
+                'out'           => self::PRESENCE_OUT,
+                'homework'      => self::PRESENCE_HOMEWORK,
+                'hospital'      => self::PRESENCE_HOSPITAL,
+                'business-trip' => self::PRESENCE_BUSINESS_TRIP,
+                'social-day'    => self::PRESENCE_SOCIAL_DAY,
+                'vacation'      => self::PRESENCE_VACATION,
+                'weekend'       => self::PRESENCE_WEEKEND,
+            );
+        }
+        $code = strtolower(trim((string) $code));
+        return isset($reverse[$code]) ? $reverse[$code] : null;
+    }
+    
+    // Допустимые строковые коды (для валидации Excel)
+    public static $codes = array(
+        'in', 'out', 'homework', 'hospital',
+        'business-trip', 'social-day', 'vacation', 'weekend',
+    );
 }

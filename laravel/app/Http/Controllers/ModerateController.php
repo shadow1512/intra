@@ -26,6 +26,8 @@ use App\GalleryPhoto;
 use App\Dinner_slots;
 use App\Dinner_menu;
 use App\Dinner_menu_complex;
+use App\Timetable\TimetableImporter;
+use App\Users_Timetable;
 use PDO;
 use Config;
 use Illuminate\Http\Request;
@@ -1692,6 +1694,8 @@ class ModerateController extends Controller
 
         return response()->json(['ok', $default]);
     }
+    
+    
 
     public function adminslist() {
 
@@ -1715,5 +1719,48 @@ class ModerateController extends Controller
 
     public function adminsdelete($id) {
 
-    } 
+    }
+    
+    public function timetablelist() {
+        // Список последних загрузок (если ведём историю) — или просто форма
+        return view('moderate.timetable.list');
+    }
+
+    public function timetableupload(Request $request, TimetableImporter $importer) {
+        $request->validate([
+            'timetable_file' => 'required|file|mimes:xlsx,xls|max:5120',
+        ]);
+
+        $path = $request->file('timetable_file')->store('timetable_uploads', 'local');
+        $full = storage_path('app/' . $path);
+
+        $preview = $importer->preview($full);
+
+        // Сохраняем путь в сессии, чтобы commit() мог перечитать файл
+        session(['timetable_upload_path' => $full]);
+
+        return view('moderate.timetable.preview', [
+            'preview' => $preview,
+        ]);
+    }
+
+    public function timetablecommit(Request $request, TimetableImporter $importer) {
+        $full = session('timetable_upload_path');
+        if (!$full || !file_exists($full)) {
+            return redirect()->route('moderate.timetable.list')
+                ->withErrors(['Файл не найден. Загрузите заново.']);
+        }
+
+        $preview = $importer->preview($full);
+
+        // Ручные разрешения: resolutions[fio] = user_id
+        $resolutions = $request->input('resolutions', array());
+
+        $result = $importer->commit($preview['employees'], $resolutions);
+
+        session()->forget('timetable_upload_path');
+
+        return redirect()->route('moderate.timetable.list')
+            ->with('status', 'Загружено: добавлено ' . $result['inserted'] . ', обновлено ' . $result['updated'] . ', пропущено ' . $result['skipped']);
+    }
 }

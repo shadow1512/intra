@@ -163,6 +163,12 @@ Route::group(['prefix' => 'moderate',   'middleware'    =>  ['moderate']], funct
         Route::put('/update/avatar/crop/{id}', 'ModerateController@userscropavatar')->name('moderate.users.cropavatar');
         Route::get('/delete/avatar/{id}', 'ModerateController@usersdeleteavatar')->name('moderate.users.deleteavatar');
     });
+    
+    Route::group(['prefix' => 'timetable', 'middleware'    =>  ['support']], function () {
+        Route::get('/', 'ModerateController@timetablelist')->name('moderate.timetable.list');
+        Route::post('/upload', 'ModerateController@timetableupload')->name('moderate.timetable.upload');
+        Route::post('/commit', 'ModerateController@timetablecommit')->name('moderate.timetable.commit');
+    });
 
     Route::group(['prefix'  =>  'dinner', 'middleware'    =>  ['aho']],   function() {
         Route::get('/', 'ModerateController@dinnerlist')->name('moderate.dinner.list');

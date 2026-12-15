@@ -22,12 +22,7 @@ class TimetableImporter
     public function preview($path)
     {
         $parsed = $this->parser->parse($path);
-        dd(array(
-        'rows_count'     => count($parsed['rows']),
-        'errors_count'   => count($parsed['errors']),
-        'warnings'       => $parsed['warnings'],
-        'first_row'      => count($parsed['rows']) ? $parsed['rows'][0] : null,
-    ));
+
         // Группируем строки по ФИО (одна строка Excel = один сотрудник)
         $byFio = array();
         foreach ($parsed['rows'] as $row) {

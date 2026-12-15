@@ -37,7 +37,7 @@ class TimetableParser
 
         // --- 2. Даты из строки 2, начиная с B ---
         $dateColumns = $this->parseDateColumns($sheet, $meta);
-        dd($dateColumns);
+
         // --- 3. Данные, начиная с строки 3 ---
         $highestRow = $sheet->getHighestRow();
         for ($r = 3; $r <= $highestRow; $r++) {
@@ -136,7 +136,12 @@ class TimetableParser
 
         for ($c = 'B'; $c <= $highestCol; $c++) {
             $val = trim((string) $sheet->getCell($c . '2')->getValue());
-             
+            dd(array(
+        'c'          => $c,
+        'highestCol' => $highestCol,
+        'val'        => $val,
+        'preg_match' => preg_match('/^(\d{1,2})\.(\d{1,2})(?:\.(\d{4}))?$/', $val, $m),
+    )); 
             if ($val === '') continue;
 
             // Поддерживаем DD.MM и DD.MM.YYYY

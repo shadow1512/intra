@@ -130,16 +130,6 @@ class TimetableParser
         $result = array();
         $highestCol = $sheet->getHighestColumn();
         
-        dd(array(
-        'sheetTitle'    => $sheet->getTitle(),
-        'highestCol'    => $highestCol,
-        'highestRow'    => $sheet->getHighestRow(),
-        'sheetCount'    => $sheet->getParent()->getSheetCount(),
-        'activeIndex'   => $sheet->getParent()->getActiveSheetIndex(),
-        'B2'            => $sheet->getCell('B2')->getValue(),
-        'AF2'           => $sheet->getCell('AF2')->getValue(),
-    ));
-        
         $year = $meta['period_start']
             ? (int) Carbon::createFromFormat('Y-m-d', $meta['period_start'])->format('Y')
             : (int) date('Y');

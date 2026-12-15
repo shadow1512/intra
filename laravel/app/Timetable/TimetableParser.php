@@ -37,6 +37,7 @@ class TimetableParser
 
         // --- 2. Даты из строки 2, начиная с B ---
         $dateColumns = $this->parseDateColumns($sheet, $meta);
+        dd($dateColumns);
 
         // --- 3. Данные, начиная с строки 3 ---
         $highestRow = $sheet->getHighestRow();

@@ -133,15 +133,11 @@ class TimetableParser
         $year = $meta['period_start']
             ? (int) Carbon::createFromFormat('Y-m-d', $meta['period_start'])->format('Y')
             : (int) date('Y');
+        $highestColIndex = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::columnIndexFromString($highestCol);
+        for ($i = 2; $i <= $highestColIndex; $i++) { // 2 = B
+            $col = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($i);
+            $val = trim((string) $sheet->getCell($col . '2')->getValue());
 
-        for ($c = 'B'; $c <= $highestCol; $c++) {
-            $val = trim((string) $sheet->getCell($c . '2')->getValue());
-            dd(array(
-        'c'          => $c,
-        'highestCol' => $highestCol,
-        'val'        => $val,
-        'preg_match' => preg_match('/^(\d{1,2})\.(\d{1,2})(?:\.(\d{4}))?$/', $val, $m),
-    )); 
             if ($val === '') continue;
 
             // Поддерживаем DD.MM и DD.MM.YYYY
@@ -150,9 +146,9 @@ class TimetableParser
                 $month = (int) $m[2];
                 $y     = isset($m[3]) ? (int) $m[3] : $year;
                 $date  = sprintf('%04d-%02d-%02d', $y, $month, $day);
-                $result[$c] = $date;
+                $result[$col] = $date;
             } else {
-                $this->warnings[] = 'Столбец ' . $c . ': не удалось распознать дату "' . $val . '"';
+                $this->warnings[] = 'Столбец ' . $col . ': не удалось распознать дату "' . $val . '"';
             }
         }
 

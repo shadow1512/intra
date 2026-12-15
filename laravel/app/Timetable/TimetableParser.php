@@ -40,6 +40,8 @@ class TimetableParser
 
         // --- 3. Данные, начиная с строки 3 ---
         $highestRow = $sheet->getHighestRow();
+        
+        $legendStarted = false;
         for ($r = 3; $r <= $highestRow; $r++) {
             $fio = trim((string) $sheet->getCell('A' . $r)->getValue());
             if ($fio === '') {
@@ -47,7 +49,11 @@ class TimetableParser
             }
             // Пропускаем легенду (начинается с "Обозначения:" или содержит коды)
             if ($this->isLegendRow($fio)) {
+                $legendStarted = true;
                 continue;
+            }
+            if ($legendStarted) {
+                continue; // всё после "Обозначения:" — легенда
             }
 
             foreach ($dateColumns as $col => $date) {
